@@ -1,24 +1,55 @@
 # InvestScope｜个人投资研究中心
 
-InvestScope 是一个响应式个人投资研究看板，首版以纯静态网页方式运行，适合部署到 GitHub Pages。
+InvestScope 是个人使用的投资研究看板，当前部署为 GitHub Pages 静态网站，并通过 Supabase 实现登录与私有数据访问。
 
-## 当前仓库版本
+## 当前模块
 
-根目录 `index.html` 是自包含交互式演示版，无需构建工具。支持全球市场关注列表（NDX、SPX、QQQ、SPY）、红利资产观察池、深南电A（000037.SZ）重点观察、政策与行业研究主题、研究笔记、自定义标的、手动价格记录和价格提醒规则。用户数据当前保存在浏览器 localStorage。
+- 全球市场：纳指100（NDX）、标普500（SPX）、QQQ、SPY
+- 红利投资：国内高股息股票、红利低波ETF/基金观察池（待添加具体代码）
+- 重点观察：深南电A（000037）
+- 政策与行业：电力公用事业、AI算力、储能、电网设备、红利策略研究主题
+- 登录门禁：Supabase Email/Password + 单账号授权名单
+- 行情采集：AKShare Python采集器、Supabase PostgreSQL、GitHub Actions每日调度
+- 手动刷新：登录后通过 Supabase Edge Function 安全触发 GitHub Actions
 
-**当前限制：** 尚未接入真实行情API、云端登录/跨设备同步、后台推送或自动每日简报。未配置真实数据源时显示“待接入”；手动录入价格会标注为“手动记录”。请勿将演示内容当作实时行情。
+## 数据采集覆盖
 
-## 发布到 GitHub Pages
+| 标的 | 数据接口 | 数据类型 |
+|---|---|---|
+| 纳斯达克100（NDX） | AKShare / 新浪财经 | 历史日线 |
+| 标普500（SPX） | AKShare / 新浪财经 | 历史日线 |
+| QQQ、SPY | AKShare / 新浪财经 | 历史日线，需验证上游代码覆盖 |
+| 深南电A（000037） | AKShare / 新浪财经 | A股历史日线 |
+| 国内场内ETF | AKShare / 东方财富 | 添加代码后启用 |
+| 国内开放式基金 | AKShare / 天天基金 | 添加代码后启用 |
 
-1. 打开仓库 Settings → Pages。
-2. Build and deployment 的 Source 选择 **GitHub Actions**。
-3. 保存后，仓库的 Pages workflow 会发布根目录静态网页。
-4. 在 Actions 中查看部署状态。成功后网址通常为 `https://woonbella.github.io/InvestScope/`。
+行情为每日历史/收盘数据，不是逐笔实时行情。场外基金单位净值与场内ETF交易价格分开保存。
 
-## 下一阶段完整架构
+## 首次配置
 
-后续可扩展为 Supabase Auth + PostgreSQL/RLS 跨设备同步；Supabase Edge Functions 安全调用行情服务；官方政策新闻源与服务端AI任务生成每日简报。所有API密钥必须放在服务端 Secrets，不能放进浏览器代码或提交到GitHub。
+完整操作步骤见 [数据采集与私有登录配置](docs/DATA_COLLECTOR_SETUP.md)。
 
-行情数据有延迟、额度、覆盖和许可限制；国内场外基金正式净值与盘中估值必须区分。价格提醒是信息提示，不是自动止损或交易委托。
+1. 创建 Supabase 项目并运行 `supabase/migrations/202612060001_market_data.sql`。
+2. 在 Supabase Auth 创建自己的邮箱密码用户，并将该用户加入 `app_access` 授权表。
+3. 在根目录 `config.js` 填入 Supabase Project URL 和 publishable/anon key。
+4. 在 GitHub Actions Secrets 配置 `SUPABASE_URL` 与 `SUPABASE_SERVICE_ROLE_KEY`。
+5. 部署 Supabase Edge Function `request-market-refresh`，并配置 GitHub Fine-grained token。
+6. 等待 GitHub Actions 首次回填，或在 Actions 中手动运行。
 
-本项目仅用于个人研究与信息整理，不构成投资建议。
+## 自动调度
+
+`.github/workflows/collect-market-data.yml` 每天 UTC 23:30 运行（北京时间次日约07:30），并提供手动运行入口。首次运行默认回填2016年以来的历史日线；后续每日增量采集并重叠最近10天。
+
+## 安全说明
+
+- `config.js` 中的 Supabase publishable/anon key 是浏览器公开配置，必须配合 RLS；它不是服务端密钥。
+- Supabase service_role key 和 GitHub Actions token 只能放在服务端 Secrets，绝不能提交到仓库或网页。
+- GitHub Pages 是静态托管，登录门禁保护数据库数据，但网页 HTML/JS 本身仍可被访问；数据库通过 RLS 仅允许授权账号读取。
+- 不开放公开注册；只有 `app_access` 授权名单中的用户可以读取数据。
+- 采集器仅低频获取公开日线/净值，不绕过验证码、登录限制或反爬措施。
+
+## 数据来源与合规
+
+AKShare 是开源财经数据接口库，但代码开源不代表上游网站数据可以无限制转载或再分发。当前系统按个人私有研究用途设计；请遵守各上游网站的使用条款、访问频率及展示授权。数据源可能变化、限流或中断，系统会记录来源与采集时间，不保证每天都有新的交易日数据。
+
+本项目用于个人研究和信息整理，不构成投资建议。
