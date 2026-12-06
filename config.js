@@ -1,5 +1,5 @@
 // Public client config only. Never place service_role or GitHub tokens here.
 window.INVESTSCOPE_CONFIG = {
-  supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
-  supabaseAnonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  supabaseUrl: "https://gbsrrmyurzlbkiqdjbkh.supabase.co",
+  supabaseAnonKey: "sb_publishable_BOe9PjkGfstn-lcqQNjlMA_H6J9JxJK"
 };
