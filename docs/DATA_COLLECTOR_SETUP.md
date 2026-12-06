@@ -70,7 +70,7 @@ GitHub Pages 是静态托管，登录门禁保护数据库数据，但 HTML/JS �
 ## 5. 自动采集与手动运行
 
 - 自动计划：GitHub Actions cron `30 23 * * *`，即北京时间次日约07:30。
-- 手动运行：GitHub → Actions → InvestScope daily market data → Run workflow。
+- 手动运行：GitHub → Actions → InvestScope daily market data → Run workflow。若尚未配置 Supabase Secrets，手动运行会执行公开数据源 dry-run，只检查能否取数，不写入数据库。
 - 某标的首次采集时默认回填2016年以来历史日线；后续每天从该标的最新已存日期向前重叠10天。
 - 网站“刷新行情”按钮会调用 `request-market-refresh`，触发一次 GitHub Actions 工作流。
 
