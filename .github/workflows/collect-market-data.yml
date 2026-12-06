@@ -1,6 +1,8 @@
 name: InvestScope daily market data
 
 on:
+  push:
+    branches: ["main"]
   schedule:
     # 07:30 China Standard Time (UTC+8), after US close and daily NAV publication windows.
     - cron: "30 23 * * *"
@@ -58,7 +60,7 @@ jobs:
           fi
 
       - name: Collect and store daily prices
-        if: steps.config.outputs.configured == 'true'
+        if: github.event_name != 'push' && steps.config.outputs.configured == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -72,6 +74,6 @@ jobs:
           fi
 
       - name: Explain pending setup
-        if: steps.config.outputs.configured != 'true'
+        if: github.event_name != 'push' && steps.config.outputs.configured != 'true'
         run: |
           echo "::notice::Collector code and tests passed. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to repository Actions secrets to enable database writes."
