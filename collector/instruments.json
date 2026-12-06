@@ -1,0 +1,7 @@
+[
+  {"symbol":"NDX","name":"纳斯达克100指数","market":"US","asset_type":"us_index","provider":"akshare","fetcher":"us_index_sina","provider_symbol":".NDX","currency":"USD","price_kind":"close","source":"新浪财经（经 AKShare 获取）","source_url":"https://stock.finance.sina.com.cn/usstock/quotes/.NDX.html","enabled":true},
+  {"symbol":"SPX","name":"标普500指数","market":"US","asset_type":"us_index","provider":"akshare","fetcher":"us_index_sina","provider_symbol":".INX","currency":"USD","price_kind":"close","source":"新浪财经（经 AKShare 获取）","source_url":"https://stock.finance.sina.com.cn/usstock/quotes/.INX.html","enabled":true},
+  {"symbol":"QQQ","name":"Invesco QQQ ETF","market":"US","asset_type":"us_etf","provider":"akshare","fetcher":"us_stock_sina","provider_symbol":"QQQ","currency":"USD","price_kind":"close","source":"新浪财经（经 AKShare 获取）","source_url":"https://finance.sina.com.cn/stock/usstock/sector.shtml","enabled":true},
+  {"symbol":"SPY","name":"SPDR S&P 500 ETF","market":"US","asset_type":"us_etf","provider":"akshare","fetcher":"us_stock_sina","provider_symbol":"SPY","currency":"USD","price_kind":"close","source":"新浪财经（经 AKShare 获取）","source_url":"https://finance.sina.com.cn/stock/usstock/sector.shtml","enabled":true},
+  {"symbol":"000037","name":"深南电A","market":"CN","asset_type":"cn_stock","provider":"akshare","fetcher":"cn_stock_sina","provider_symbol":"sz000037","currency":"CNY","price_kind":"close","source":"新浪财经（经 AKShare 获取）","source_url":"https://finance.sina.com.cn/realstock/company/sz000037/nc.shtml","enabled":true}
+]
