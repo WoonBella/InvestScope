@@ -15,7 +15,7 @@
 
 1. 在 https://supabase.com/dashboard 创建项目。
 2. 打开 SQL Editor，运行 `supabase/migrations/202612060001_market_data.sql` 全部内容。
-3. 在 Authentication → Users 创建你自己的 Email/Password 用户，不要公开开放注册。
+3. 在 Authentication → Settings 中关闭公开注册（Allow new users to sign up），然后在 Authentication → Users 创建你自己的 Email/Password 用户。不要把注册入口开放给其他人。
 4. 在 SQL Editor 运行下面语句，把刚创建的用户加入唯一授权名单：
 
 ```sql
