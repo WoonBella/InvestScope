@@ -7,9 +7,35 @@
 :root{--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#26364d;--text:#edf3fb;--muted:#91a3b9;--blue:#75a9ff;--green:#54c59a;--red:#ff7c82;--amber:#e8b968}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2e 55%,#0b1220);color:var(--text);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:238px;padding:26px 16px;border-right:1px solid var(--line);background:#0c1524;display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#3479dc,#7a8df5);display:grid;place-items:center;font-weight:800}.brand b{display:block;font-size:17px}.brand small{color:var(--muted);font-size:9px;letter-spacing:1.2px}.nav{display:grid;gap:7px}.nav button{border:0;text-align:left;color:#aebdd0;background:transparent;padding:12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2b43;color:#fff}.side-note{margin-top:auto;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}.main{flex:1;min-width:0;padding:28px clamp(16px,3vw,42px)}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{color:#80aef7;font-size:10px;letter-spacing:1.5px;font-weight:700}.top h1{font-size:25px;margin:4px 0}.muted{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#17263b;color:var(--text)}.btn.primary{background:#326fd0;border-color:#326fd0}.btn:hover{filter:brightness(1.12)}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card,.panel{background:rgba(17,28,46,.92);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:25px;font-weight:750;margin:7px 0}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#1a2d49;color:#a9c9ff;font-size:10px}.layout{grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);margin-bottom:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h2{font-size:16px;margin:3px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #24334a}th{font-size:11px;color:var(--muted);font-weight:600}td{font-size:13px}.assetname{font-weight:650}.sub{display:block;color:var(--muted);font-size:11px}.empty{padding:24px;text-align:center;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.actions-cell button{font-size:11px;padding:5px 8px}.list{display:grid;gap:10px}.item{padding:12px;border:1px solid #26364d;border-radius:11px;background:#142238}.item b{display:block;margin-bottom:3px}.item p{margin:0;color:var(--muted);font-size:12px}.tag{font-size:10px;color:var(--amber);margin-left:5px}.lower{grid-template-columns:1fr 1fr}.page{display:none}.page.active{display:block}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{background:#0d1828;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);width:100%}.modal{position:fixed;inset:0;background:#020711bd;display:none;place-items:center;padding:16px;z-index:9}.modal.show{display:grid}.dialog{width:min(440px,100%);background:#111c2e;border:1px solid var(--line);border-radius:16px;padding:20px}.dialog h3{margin-top:0}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{font-size:12px;color:var(--muted);padding:11px 13px;border:1px dashed #40536e;border-radius:10px;margin-top:12px}.footer{color:#71839b;font-size:11px;margin:22px 0}.toast{position:fixed;bottom:20px;right:20px;background:#20334e;padding:12px 16px;border-radius:10px;display:none;z-index:10}.toast.show{display:block}
 @media(max-width:950px){.side{width:190px}.stats{grid-template-columns:repeat(2,1fr)}.layout,.lower{grid-template-columns:1fr}}@media(max-width:650px){.app{display:block}.side{width:auto;padding:12px 14px;border:0;border-bottom:1px solid var(--line)}.brand{padding:0}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.main{padding:18px 13px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:22px}.stats{gap:9px}.card,.panel{padding:13px}.statvalue{font-size:21px}}
+
+body:not(.authenticated) .app{display:none!important}
+.login-gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 10%,#1b3150 0,#0b1220 55%)}
+.login-card{width:min(420px,100%);padding:28px;border:1px solid #2b405e;border-radius:18px;background:#111c2e;box-shadow:0 24px 80px #0006}
+.login-card h1{font-size:25px;margin:0 0 5px}.login-card p{color:var(--muted);font-size:13px}
+.login-card .field{margin:14px 0}.login-card input{background:#0b1626;border:1px solid #30435e;border-radius:9px;padding:12px;color:var(--text);width:100%}
+.login-card button{width:100%;margin-top:8px}.login-status{font-size:12px;color:var(--amber);min-height:20px}
+.login-logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3479dc,#7a8df5);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:17px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 </head>
 <body>
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-logo">IS</div>
+    <div class="eyebrow">PRIVATE INVESTMENT WORKSPACE</div>
+    <h1>InvestScope</h1>
+    <p>个人投资研究中心 · 仅限授权账号访问</p>
+    <div class="notice" id="loginSetup" style="display:none">云端登录尚未配置。请先创建 Supabase 项目，运行数据库迁移，并按 DATA_COLLECTOR_SETUP.md 填写 config.js。</div>
+    <form id="loginForm" style="display:none">
+      <div class="field"><label for="loginEmail">邮箱</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="你的登录邮箱"></div>
+      <div class="field"><label for="loginPassword">密码</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Supabase 登录密码"></div>
+      <button class="btn primary" type="submit">登录 InvestScope</button>
+    </form>
+    <div class="login-status" id="loginMessage"></div>
+    <p style="font-size:11px;margin-top:18px">不提供公开注册。只有 Supabase 授权名单中的账号可以读取投资数据。</p>
+  </div>
+</div>
 <div class="app">
 <aside class="side">
   <div class="brand"><div class="logo">IS</div><div><b>InvestScope</b><small>PERSONAL INVESTMENT INTELLIGENCE</small></div></div>
@@ -19,7 +45,7 @@
   <div class="side-note">数据状态：<b id="syncState">本地预览</b><br>行情源与云端同步尚未配置。不会显示虚构报价。</div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">PERSONAL INVESTMENT WORKSPACE</div><h1 id="pageTitle">投资总览</h1><div class="muted" id="today"></div></div><div class="actions"><button class="btn" id="refresh">↻ 刷新</button><button class="btn primary" id="add">＋ 添加标的</button></div></header>
+<header class="top"><div><div class="eyebrow">PERSONAL INVESTMENT WORKSPACE</div><h1 id="pageTitle">投资总览</h1><div class="muted" id="today"></div></div><div class="actions"><button class="btn" id="refresh">↻ 刷新行情</button><button class="btn primary" id="add">＋ 添加标的</button><button class="btn" id="logout">退出登录</button></div></header>
 <section class="page active" id="overview">
   <div class="grid stats">
     <div class="card"><div class="statlabel">全球市场关注</div><div class="statvalue" id="usCount">4</div><span class="pill">纳指 · 标普 · 美股</span></div>
@@ -71,8 +97,117 @@ function editPrice(id){let a=data.assets.find(a=>a.id===id);openModal('记录价
 document.addEventListener('click',e=>{let p=e.target.closest('[data-price]');if(p)editPrice(p.dataset.price);let d=e.target.closest('[data-delete]');if(d){data.assets=data.assets.filter(a=>a.id!==d.dataset.delete);delete data.prices[d.dataset.delete];save();render();toast('已删除')}});$('focusEdit').onclick=()=>editPrice('000037');
 $('saveAlert').onclick=()=>{let asset=$('alertAsset').value,target=Number($('alertTarget').value),direction=$('alertDirection').value;if(!target||target<=0)return toast('请输入有效目标价格');data.alerts.push({id:Date.now(),asset,target,direction,hit:false});save();render();$('alertTarget').value='';toast('提醒规则已保存')};
 $('saveNote').onclick=()=>{let text=$('researchNote').value.trim();if(!text)return toast('先写一点研究内容');data.notes.unshift({date:new Date().toLocaleString('zh-CN'),text});$('researchNote').value='';save();render();toast('研究笔记已保存')};
-$('refresh').onclick=()=>toast('行情数据源尚未配置；当前仅支持手动记录价格。');
+let supabaseClient = null;
+
+function showLoginMessage(message) {
+  $('loginMessage').textContent = message || '';
+}
+function lockDashboard() {
+  document.body.classList.remove('authenticated');
+  $('loginGate').style.display = 'grid';
+}
+async function loadCloudPrices() {
+  if (!supabaseClient) return;
+  const { data: rows, error } = await supabaseClient
+    .from('market_prices')
+    .select('symbol,trade_date,close,change_pct,source,fetched_at,price_kind,currency')
+    .order('trade_date', { ascending: false })
+    .limit(1000);
+  if (error) {
+    toast('读取云端行情失败：' + error.message);
+    return;
+  }
+  const latest = new Map();
+  (rows || []).forEach(row => {
+    const key = row.symbol + '|' + row.price_kind;
+    if (!latest.has(key)) latest.set(key, row);
+  });
+  for (const asset of data.assets) {
+    const code = String(asset.symbol || '').replace(/\.SZ$/i, '');
+    const row = latest.get(code + '|close') || latest.get(code + '|unit_nav');
+    if (row) {
+      data.prices[asset.id] = {
+        value: Number(row.close),
+        change: row.change_pct == null ? null : Number(row.change_pct),
+        source: row.source + ' · ' + row.trade_date,
+        updated: row.fetched_at,
+        tradeDate: row.trade_date
+      };
+    }
+  }
+  save();
+  render();
+  $('syncState').textContent = '云端已同步';
+}
+async function enterDashboard(session) {
+  if (!session || !supabaseClient) return;
+  const { data: accessRow, error } = await supabaseClient
+    .from('app_access').select('user_id')
+    .eq('user_id', session.user.id).maybeSingle();
+  if (error || !accessRow) {
+    await supabaseClient.auth.signOut();
+    lockDashboard();
+    showLoginMessage('该账号尚未获得 InvestScope 授权。');
+    return;
+  }
+  document.body.classList.add('authenticated');
+  $('loginGate').style.display = 'none';
+  showLoginMessage('');
+  await loadCloudPrices();
+}
+async function initializePrivateAccess() {
+  const cfg = window.INVESTSCOPE_CONFIG || {};
+  const ready = cfg.supabaseUrl && cfg.supabaseUrl.startsWith('https://')
+    && !cfg.supabaseUrl.includes('YOUR_PROJECT_REF')
+    && cfg.supabaseAnonKey && !cfg.supabaseAnonKey.includes('YOUR_SUPABASE');
+  if (!ready || !window.supabase || !window.supabase.createClient) {
+    $('loginSetup').style.display = 'block';
+    $('loginForm').style.display = 'none';
+    showLoginMessage('完成 Supabase 配置后即可登录。');
+    return;
+  }
+  supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  $('loginForm').style.display = 'block';
+  $('loginSetup').style.display = 'none';
+  $('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    showLoginMessage('正在验证账号…');
+    const { data: result, error } = await supabaseClient.auth.signInWithPassword({
+      email: $('loginEmail').value.trim(),
+      password: $('loginPassword').value
+    });
+    if (error) {
+      showLoginMessage('登录失败：' + error.message);
+      return;
+    }
+    await enterDashboard(result.session);
+  });
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  if (sessionData.session) await enterDashboard(sessionData.session);
+  supabaseClient.auth.onAuthStateChange(event => {
+    if (event === 'SIGNED_OUT') lockDashboard();
+  });
+}
+$('refresh').onclick = async () => {
+  if (!supabaseClient) return toast('请先完成 Supabase 登录配置。');
+  $('refresh').disabled = true;
+  $('refresh').textContent = '提交中…';
+  const { data: result, error } = await supabaseClient.functions.invoke('request-market-refresh', { body: {} });
+  $('refresh').disabled = false;
+  $('refresh').textContent = '↻ 刷新行情';
+  if (error) {
+    toast('刷新请求失败：' + error.message);
+    return;
+  }
+  toast(result?.message || '采集任务已提交，请稍后刷新页面。');
+  setTimeout(() => loadCloudPrices(), 120000);
+};
+$('logout').onclick = async () => {
+  if (supabaseClient) await supabaseClient.auth.signOut();
+  lockDashboard();
+};
 $('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 render();
+initializePrivateAccess();
 </script>
 </body></html>
