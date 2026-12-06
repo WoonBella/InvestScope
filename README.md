@@ -1,23 +1,24 @@
 # InvestScope｜个人投资研究中心
 
-个人投资研究网站 MVP。当前仓库包含可运行前端、Supabase 数据库迁移与 Edge Functions。
+InvestScope 是一个响应式个人投资研究看板，首版以纯静态网页方式运行，适合部署到 GitHub Pages。
 
-## 快速开始
+## 当前仓库版本
 
-1. 下载仓库中的 `InvestScope-MVP.zip` 并解压。
-2. 进入 `investscope/`，按 `README.md` 和 `DEPLOYMENT_CHECKLIST.md` 配置 Supabase 与行情数据源。
-3. 本地预览：在项目目录运行 `python -m http.server 8080`，访问 `http://localhost:8080`。
+根目录 `index.html` 是自包含交互式演示版，无需构建工具。支持全球市场关注列表（NDX、SPX、QQQ、SPY）、红利资产观察池、深南电A（000037.SZ）重点观察、政策与行业研究主题、研究笔记、自定义标的、手动价格记录和价格提醒规则。用户数据当前保存在浏览器 localStorage。
 
-## 模块
+**当前限制：** 尚未接入真实行情API、云端登录/跨设备同步、后台推送或自动每日简报。未配置真实数据源时显示“待接入”；手动录入价格会标注为“手动记录”。请勿将演示内容当作实时行情。
 
-- 全球市场：纳指100、标普500、美股股票和 ETF
-- 红利投资：国内高股息股票、红利低波 ETF/基金
-- 重点观察：深南电A（000037.SZ）
-- 政策与行业：政策新闻、行业主题、每日研究简报
-- 自选标的、价格提醒、研究笔记和数据导出
+## 发布到 GitHub Pages
 
-## 数据与安全
+1. 打开仓库 Settings → Pages。
+2. Build and deployment 的 Source 选择 **GitHub Actions**。
+3. 保存后，仓库的 Pages workflow 会发布根目录静态网页。
+4. 在 Actions 中查看部署状态。成功后网址通常为 `https://woonbella.github.io/InvestScope/`。
 
-未配置数据源时，界面显示“待接入”，不会伪造报价。未配置 Supabase 时数据仅保存在当前浏览器；配置并登录后才支持跨设备同步。所有行情和模型密钥必须放在服务端 Secrets，不能提交到仓库。
+## 下一阶段完整架构
 
-本项目仅用于个人研究和信息整理，不构成投资建议。
+后续可扩展为 Supabase Auth + PostgreSQL/RLS 跨设备同步；Supabase Edge Functions 安全调用行情服务；官方政策新闻源与服务端AI任务生成每日简报。所有API密钥必须放在服务端 Secrets，不能放进浏览器代码或提交到GitHub。
+
+行情数据有延迟、额度、覆盖和许可限制；国内场外基金正式净值与盘中估值必须区分。价格提醒是信息提示，不是自动止损或交易委托。
+
+本项目仅用于个人研究与信息整理，不构成投资建议。
