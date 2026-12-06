@@ -15,6 +15,18 @@ body:not(.authenticated) .app{display:none!important}
 .login-card .field{margin:14px 0}.login-card input{background:#0b1626;border:1px solid #30435e;border-radius:9px;padding:12px;color:var(--text);width:100%}
 .login-card button{width:100%;margin-top:8px}.login-status{font-size:12px;color:var(--amber);min-height:20px}
 .login-logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3479dc,#7a8df5);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:17px}
+
+.history-modal{position:fixed;inset:0;background:#020711d9;display:none;place-items:center;padding:16px;z-index:20}.history-modal.show{display:grid}
+.history-dialog{width:min(1120px,100%);max-height:92vh;overflow:auto;background:#0e1929;border:1px solid #31435d;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}
+.history-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}.history-head h2{font-size:22px;margin:4px 0}
+.history-chart{background:#111f32;border:1px solid #26364d;border-radius:13px;padding:14px;margin:14px 0}.history-chart svg{display:block;width:100%;height:auto;min-height:150px}
+.history-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.history-toolbar button.active{background:#326fd0;border-color:#326fd0;color:#fff}
+.history-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.history-metric{background:#142238;border:1px solid #26364d;border-radius:11px;padding:12px;min-width:0}
+.history-metric span{display:block;color:var(--muted);font-size:11px}.history-metric b{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+.history-table td,.history-table th{padding:9px 8px;font-variant-numeric:tabular-nums}.history-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.history-status{color:var(--muted);font-size:12px;min-height:22px}.asset-detail-btn{font-size:11px;padding:5px 8px}
+@media(max-width:650px){.history-dialog{padding:14px;max-height:96vh}.history-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.history-head h2{font-size:18px}.history-table{min-width:720px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
@@ -64,11 +76,11 @@ body:not(.authenticated) .app{display:none!important}
 </section>
 <section class="page" id="global"><div class="panel"><div class="eyebrow">GLOBAL MARKETS</div><h2>全球市场</h2><p class="muted">默认关注纳指100、标普500、QQQ和SPY。价格字段待行情接口接入后自动更新。</p><div class="tablewrap"><table><thead><tr><th>标的</th><th>代码</th><th>最新价</th><th>涨跌幅</th><th>操作</th></tr></thead><tbody id="globalTable"></tbody></table></div></div></section>
 <section class="page" id="dividend"><div class="panel"><div class="eyebrow">DIVIDEND STRATEGY</div><h2>红利投资观察池</h2><p class="muted">重点观察高股息股票与红利低波基金。股息率需区分历史分红和预测分红，不把高股息直接等同于低估。</p><div class="tablewrap"><table><thead><tr><th>标的</th><th>代码</th><th>类型</th><th>最新价</th><th>备注</th></tr></thead><tbody id="divTable"></tbody></table></div></div></section>
-<section class="page" id="focus"><div class="panel"><div class="eyebrow">FOCUS ASSET</div><h2>深南电A · 000037.SZ</h2><p class="muted">你的长期观察标的。7–11元是你提供的历史观察区间，不是经验证的支撑位。</p><div class="grid stats"><div class="card"><div class="statlabel">观察低位</div><div class="statvalue">¥7.00</div></div><div class="card"><div class="statlabel">观察高位</div><div class="statvalue">¥11.00</div></div><div class="card"><div class="statlabel">当前价格</div><div class="statvalue" id="focusPrice">待接入</div></div><div class="card"><div class="statlabel">公司代码</div><div class="statvalue">000037</div></div></div><div class="notice">后续研究重点：公司公告、发电业务结构、燃料成本、电价机制、经营现金流、资产负债与分红情况。价格跌到历史区间不等于基本面便宜。</div><button class="btn" id="focusEdit">手动记录最新观察价格</button></div></section>
+<section class="page" id="focus"><div class="panel"><div class="eyebrow">FOCUS ASSET</div><h2>深南电A · 000037.SZ</h2><p class="muted">你的长期观察标的。7–11元是你提供的历史观察区间，不是经验证的支撑位。</p><div class="grid stats"><div class="card"><div class="statlabel">观察低位</div><div class="statvalue">¥7.00</div></div><div class="card"><div class="statlabel">观察高位</div><div class="statvalue">¥11.00</div></div><div class="card"><div class="statlabel">当前价格</div><div class="statvalue" id="focusPrice">待接入</div></div><div class="card"><div class="statlabel">公司代码</div><div class="statvalue">000037</div></div></div><div class="notice">后续研究重点：公司公告、发电业务结构、燃料成本、电价机制、经营现金流、资产负债与分红情况。价格跌到历史区间不等于基本面便宜。</div><div class="actions" style="margin-top:14px"><button class="btn primary" data-detail="000037">查看深南电A全部历史日线</button><button class="btn" id="focusEdit">手动记录最新观察价格</button></div></div></section>
 <section class="page" id="policy"><div class="panel"><div class="eyebrow">POLICY & INDUSTRY RADAR</div><h2>政策与行业机会</h2><p class="muted">第一版先建立研究主题和手动跟踪记录。自动抓取官方政策、新闻归因和AI简报需后续接入服务端数据源。</p><div class="list"><div class="item"><b>电力与公用事业 <span class="tag">持续跟踪</span></b><p>关注国家能源局、国家发改委政策，电力市场化交易、容量电价、燃料成本和新能源消纳。</p></div><div class="item"><b>AI算力与数据中心 <span class="tag">成长主题</span></b><p>跟踪工信部政策、云厂商资本开支、服务器供应链、数据中心用电和液冷。</p></div><div class="item"><b>储能与电网设备 <span class="tag">政策驱动</span></b><p>关注新型电力系统、储能招标、输配电网投资和设备更新。</p></div><div class="item"><b>高股息与红利策略 <span class="tag">估值跟踪</span></b><p>跟踪指数估值分位、成分股盈利质量、分红率和利率环境。</p></div></div><div class="field"><label>添加自己的政策/行业研究笔记</label><input id="researchNote" placeholder="记录政策、公司、逻辑或待核实的问题"></div><button class="btn primary" id="saveNote">保存研究笔记</button><div class="list" id="notes"></div></div></section>
 <section class="page" id="alerts"><div class="panel"><div class="eyebrow">PRICE ALERTS</div><h2>价格提醒规则</h2><p class="muted">当前提醒在本浏览器本地保存；需接入行情源并启用云端服务后，才能实现跨设备和后台提醒。</p><div class="field"><label>关注标的</label><select id="alertAsset"></select></div><div class="field"><label>触发条件</label><select id="alertDirection"><option value="below">价格低于</option><option value="above">价格高于</option></select></div><div class="field"><label>目标价格</label><input id="alertTarget" type="number" min="0" step="0.001" placeholder="例如 7.00"></div><button class="btn primary" id="saveAlert">添加提醒</button><div class="list" id="alertList" style="margin-top:16px"></div></div></section>
 </main></div>
-<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">添加关注标的</h3><div id="modalFields"></div><div class="dialogfoot"><button class="btn" id="cancel">取消</button><button class="btn primary" id="confirm">保存</button></div></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">添加关注标的</h3><div id="modalFields"></div><div class="dialogfoot"><button class="btn" id="cancel">取消</button><button class="btn primary" id="confirm">保存</button></div></div></div><div class="history-modal" id="historyModal" aria-hidden="true"><div class="history-dialog"><div class="history-head"><div><div class="eyebrow">HISTORICAL DAILY BARS</div><h2 id="historyTitle">标的历史行情</h2><div class="muted" id="historySubtitle">完整历史日线</div></div><button class="btn" id="closeHistory">关闭 ×</button></div><div id="historyBody"><div class="empty">选择标的后加载历史行情。</div></div></div></div><div class="toast" id="toast"></div>
 <script>
 const seed=[
  {id:'ndx',name:'纳斯达克100',symbol:'NDX',market:'US_INDEX',group:'global'},
@@ -210,4 +222,5 @@ $('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',mon
 render();
 initializePrivateAccess();
 </script>
+<script src="./asset-history.js"></script>
 </body></html>
