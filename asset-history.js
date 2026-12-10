@@ -90,7 +90,9 @@
       ? "正在从云端读取已收录日线…"
       : state.rows.length
         ? "已收录 " + state.rows.length.toLocaleString() + " 条日线 · 数据覆盖 " +
-          dateText(state.rows[state.rows.length - 1].trade_date) + " 至 " + dateText(latest.trade_date)
+          dateText(state.rows[state.rows.length - 1].trade_date) + " 至 " + dateText(latest.trade_date) +
+          (state.rows.some((row, i) => i > 0 && Date.parse(state.rows[i - 1].trade_date) - Date.parse(row.trade_date) > 90 * 86400000)
+            ? " · 存在超过90天未收录的区间（可能包括停牌）" : "")
         : "暂无历史日线数据";
     $history("historyBody").innerHTML =
       '<div class="history-metrics">' +
