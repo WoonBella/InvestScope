@@ -72,7 +72,7 @@
     const closes = state.rows.map(row => Number(row.close)).filter(Number.isFinite);
     const pageRows = filtered.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    const rangeButtons = [["1M", "近1个月"], ["3M", "近3个月"], ["1Y", "近1年"], ["ALL", "全部历史"]]
+    const rangeButtons = [["1M", "近1个月"], ["3M", "近3个月"], ["1Y", "近1年"], ["ALL", "全部已收录"]]
       .map(([key, label]) => '<button class="btn ' + (state.range === key ? "active" : "") +
         '" data-history-range="' + key + '">' + label + '</button>').join("");
     const tableRows = pageRows.map(row =>
@@ -87,9 +87,10 @@
     $history("historyTitle").textContent = asset.name + " · " + asset.symbol;
     $history("historySubtitle").textContent = "历史日线 · 数据来源：" + (latest?.source || "云端行情数据库");
     const status = state.loading
-      ? "正在从云端读取全部历史日线…"
+      ? "正在从云端读取已收录日线…"
       : state.rows.length
-        ? "共 " + state.rows.length.toLocaleString() + " 条历史日线 · 最新交易日 " + dateText(latest.trade_date)
+        ? "已收录 " + state.rows.length.toLocaleString() + " 条日线 · 数据覆盖 " +
+          dateText(state.rows[state.rows.length - 1].trade_date) + " 至 " + dateText(latest.trade_date)
         : "暂无历史日线数据";
     $history("historyBody").innerHTML =
       '<div class="history-metrics">' +
